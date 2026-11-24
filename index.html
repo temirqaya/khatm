@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- «Хатм за 30 дней» — © 2026 Эльмаза Темиркалиева (Elmaza Temirkalieva), the.fadhakkir. Все права защищены. Бесплатно для личного использования. Копирование, переработка, распространение под своим именем и продажа без письменного разрешения автора запрещены. -->
+<meta name="author" content="Эльмаза Темиркалиева">
+<meta name="copyright" content="© 2026 Эльмаза Темиркалиева. Все права защищены.">
+<meta name="description" content="Бесплатный трекер хатма Корана за 30 дней: джуз в день, страницы после каждого намаза.">
+<meta name="theme-color" content="#F5F1E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12241D" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Хатм">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{margin:0}[hidden]{display:none!important}</style>
+<title>Хатм за 30 дней</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: одна колонка до 520px, как экран телефона; звёздный узор фоном, без рамок */
+:root{
+  --bg:#F5F1E7; --card:#FBF8F1; --ink:#1E3A2F; --muted:#6F7C70; --green:#1F4A3A; --green-2:#2E6250;
+  --gold:#B48A3C; --gold-soft:#EFE3C8; --line:#E4DCCB; --done:#1F4A3A; --on-done:#F5F1E7; --pat:rgba(31,74,58,.05);
+  --f-ar:"Amiri","Noto Naskh Arabic",serif; --f-disp:"Cormorant","Georgia",serif; --f-body:"Manrope",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12241D; --card:#1A3128; --ink:#EDE7D8; --muted:#A3AFA2; --green:#CFE0D3; --green-2:#9FC2AE;
+  --gold:#D9B46A; --gold-soft:#3A3A26; --line:#2B4438; --done:#D9B46A; --on-done:#12241D; --pat:rgba(217,180,106,.06); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12241D; --card:#1A3128; --ink:#EDE7D8; --muted:#A3AFA2; --green:#CFE0D3; --green-2:#9FC2AE;
+  --gold:#D9B46A; --gold-soft:#3A3A26; --line:#2B4438; --done:#D9B46A; --on-done:#12241D; --pat:rgba(217,180,106,.06); color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body);-webkit-tap-highlight-color:transparent}
+p,li,.meta,.hint,.tr,.status,.sub,.confirm{text-wrap:pretty}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23B48A3C' stroke-width='1'%3E%3Crect x='18' y='18' width='20' height='20'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
+  opacity:.12}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{font-family:var(--f-disp);font-weight:600;font-size:34px;line-height:1.05;margin:0;color:var(--green)}
+h1 i{color:var(--gold);font-weight:500}
+.sub{color:var(--muted);font-size:13px}
+nav{display:flex;gap:6px;background:var(--card);border-radius:14px;padding:4px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:0 1px 0 var(--line)}
+nav button{flex:1;border:0;background:none;padding:10px;border-radius:11px;font:600 14px var(--f-body);color:var(--muted);cursor:pointer}
+nav button[aria-selected="true"]{background:var(--green);color:var(--bg)}
+button{font-family:inherit}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card{background:var(--card);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -16px rgba(31,74,58,.25)}
+.dayhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.daylbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--green);font-size:18px;cursor:pointer;flex:none}
+.arrow:disabled{opacity:.3;cursor:default}
+.juz{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.juz h2{font-family:var(--f-disp);font-size:40px;font-weight:600;margin:0;line-height:1;color:var(--green)}
+.juz .ar{font-family:var(--f-ar);font-size:30px;color:var(--gold);direction:rtl;line-height:1}
+.meta{color:var(--muted);font-size:13.5px}
+.meta b{color:var(--ink);font-weight:600}
+.pill{align-self:flex-start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--gold-soft);color:var(--gold)}
+.pill.ok{background:var(--green);color:var(--bg)}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green-2),var(--green));border-radius:6px;transition:width .35s}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.count b{color:var(--ink)}
+.slots{display:flex;flex-direction:column}
+.slot{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.slot:first-child{border-top:0;padding-top:4px}
+.sname{display:flex;flex-direction:column;gap:1px;min-width:0;background:none;border:0;text-align:start;padding:0;cursor:pointer;color:var(--ink)}
+.sname b{font-weight:700;font-size:15px}
+.sname span{font-size:12px;color:var(--muted)}
+.slot.full .sname b{color:var(--green)}
+.mark{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;background:none;cursor:pointer;color:transparent;font-size:15px}
+.slot.full .mark{background:var(--done);border-color:var(--done);color:var(--on-done)}
+.pages{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.pg{min-width:46px;padding:7px 0;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font:600 13px var(--f-body);font-variant-numeric:tabular-nums;cursor:pointer;transition:background .15s,color .15s}
+.pg.on{background:var(--done);border-color:var(--done);color:var(--on-done)}
+.hint{font-size:12.5px;color:var(--muted);text-align:center}
+#view{display:flex;flex-direction:column;gap:14px}
+#view>.hint{margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--card);border-radius:16px;padding:12px 10px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.stat b{display:block;font-family:var(--f-disp);font-size:30px;line-height:1.05;color:var(--green);font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted)}
+.status{text-align:center;font-size:14px;font-weight:600;color:var(--green)}
+.status.behind{color:var(--gold)}
+.path{display:grid;grid-template-columns:repeat(6,1fr);gap:8px 6px}
+.st{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink)}
+.st svg{width:100%;max-width:52px;aspect-ratio:1;display:block}
+.st .n{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.st.today .n{color:var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center}
+.prayers b{display:block;font-family:var(--f-disp);font-size:24px;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.1}
+.prayers span{font-size:11px;color:var(--muted)}
+h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:700}
+.btn{border:0;border-radius:14px;padding:13px 16px;font:700 15px var(--f-body);cursor:pointer;background:var(--green);color:var(--bg);width:100%}
+.btn.ghost{background:none;color:var(--green);border:1px solid var(--line)}
+.btn.danger{background:none;color:#A2423A;border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:600}
+input[type=date]{font:600 16px var(--f-body);padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.welcome{text-align:center;gap:16px}
+.welcome .ar{font-family:var(--f-ar);font-size:30px;color:var(--gold);line-height:1.6;direction:rtl}
+.welcome p{margin:0;color:var(--muted)}
+.how{text-align:start;display:flex;flex-direction:column;gap:8px;font-size:14px;margin:0;padding-inline-start:20px;color:var(--ink)}
+.done-card{text-align:center;align-items:center}
+.done-card h2{font-family:var(--f-disp);font-size:36px;color:var(--green);margin:0;line-height:1.1}
+.ayah{font-family:var(--f-ar);font-size:24px;color:var(--gold);direction:rtl;line-height:1.8}
+.tr{font-family:var(--f-disp);font-style:italic;font-size:18px;color:var(--ink);line-height:1.35}
+.src{font-size:12px;color:var(--muted)}
+footer{text-align:center;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:2px;padding-top:6px}
+footer .nick{font-family:var(--f-disp);font-style:italic;font-size:17px;color:var(--green)}
+.confirm{background:var(--gold-soft);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.install{background:var(--gold-soft);border-radius:14px;padding:12px 14px;font-size:13.5px;text-align:start;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.install b{color:var(--green)}
+.install p{margin:0}
+</style>
+</head><body>
+
+<div class="wrap" lang="ru">
+  <header>
+    <span class="eyebrow">Трекер чтения Корана</span>
+    <h1>Хатм <i>за 30 дней</i></h1>
+    <span class="sub" id="range">Один джуз в день · немного страниц после каждого намаза</span>
+  </header>
+  <nav role="tablist" id="nav">
+    <button role="tab" id="t-today" data-v="today">Сегодня</button>
+    <button role="tab" id="t-path" data-v="path">Мой путь</button>
+    <button role="tab" id="t-set" data-v="set">Настройки</button>
+  </nav>
+  <main id="view"></main>
+  <footer><span class="nick">the.fadhakkir</span><span>Напоминание для сердца</span></footer>
+</div>
+
+<script>
+/* ---- Данные: мединский мусхаф, 604 страницы ---- */
+const JS=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582,605];
+const START=[["Аль-Фатиха",1],["Аль-Бакара",142],["Аль-Бакара",253],["Али Имран",93],["Ан-Ниса",24],["Ан-Ниса",148],["Аль-Маида",82],["Аль-Анам",111],["Аль-Араф",88],["Аль-Анфаль",41],["Ат-Тауба",93],["Худ",6],["Юсуф",53],["Аль-Хиджр",1],["Аль-Исра",1],["Аль-Кахф",75],["Аль-Анбийа",1],["Аль-Муминун",1],["Аль-Фуркан",21],["Ан-Намль",56],["Аль-Анкабут",46],["Аль-Ахзаб",31],["Йа Син",28],["Аз-Зумар",32],["Фуссылят",47],["Аль-Ахкаф",1],["Аз-Зарийат",31],["Аль-Муджадаля",1],["Аль-Мульк",1],["Ан-Наба",1]];
+const PR=["фаджра","зухра","асра","магриба","иши"],PRN=["Фаджр","Зухр","Аср","Магриб","Иша"];
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const juzPages=j=>{const a=[];for(let p=JS[j-1];p<JS[j];p++)a.push(p);return a};
+function slots(j){const pg=juzPages(j),n=pg.length,base=Math.floor(n/5),extra=n%5,out=[];let k=0;
+  for(let s=0;s<5;s++){const c=base+(s<extra?1:0);out.push(pg.slice(k,k+c));k+=c}return out}
+const standalone=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+/* ---- Хранение (только в этом браузере) ---- */
+const KEY="khatm30_v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
+let S=load()||{start:null,read:{},khatms:0};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* ---- Даты ---- */
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmt=d=>`${d.getDate()} ${MON[d.getMonth()]}`;
+const todayIdx=()=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((t-parse(S.start))/864e5)+1};
+const isRead=p=>!!S.read[p];
+const juzRead=j=>juzPages(j).filter(isRead).length;
+const totalRead=()=>Object.keys(S.read).length;
+let view="today",day=null,confirmReset=false;
+const $=s=>document.querySelector(s);
+
+function headerRange(){
+  if(!S.start){$("#range").textContent="Один джуз в день · немного страниц после каждого намаза";return}
+  const a=parse(S.start);$("#range").textContent=`${fmt(a)} — ${fmt(addD(a,29))} · по одному джузу в день`;
+}
+/* ---- Приветствие ---- */
+function vWelcome(){
+  $("#nav").hidden=true;
+  $("#view").innerHTML=`<div class="card welcome">
+    <div class="ar">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
+    <div class="tr">«И читай Коран размеренным чтением»</div><div class="src">сура Аль-Муззаммиль, 73:4</div>
+    <ol class="how">
+      <li>Каждый день — один джуз, это около 20&nbsp;страниц.</li>
+      <li>Они разделены на пять частей: по 4 страницы после каждого намаза.</li>
+      <li>Прочитали страницу — нажмите на её номер. Прочитали всё после намаза — нажмите на кружок.</li>
+      <li>Через 30 дней — полный хатм, ин&nbsp;шаа&nbsp;Аллах.</li>
+    </ol>
+    <label class="f" for="startDate">С какого дня начинаем?<input type="date" id="startDate" value="${iso(new Date())}"></label>
+    <button class="btn" id="go">Бисмиллях, начать</button>
+    ${standalone()?"":`<div class="install"><b>Поставьте трекер на экран телефона</b>
+      <p><b>iPhone:</b> в Safari нажмите «Поделиться» → «На экран „Домой“».</p>
+      <p><b>Android:</b> в Chrome нажмите ⋮ → «Добавить на главный экран».</p>
+      <p>Трекер откроется как приложение и будет работать без интернета.</p></div>`}
+  </div>`;
+  $("#go").onclick=()=>{const v=$("#startDate").value||iso(new Date());S={start:v,read:{},khatms:S.khatms||0};save();day=null;go("today")};
+}
+/* ---- Сегодня ---- */
+function vToday(){
+  const t=todayIdx();
+  if(day==null)day=Math.min(Math.max(t,1),30);
+  const j=day,pg=juzPages(j),r=juzRead(j),sl=slots(j),[sn,sa]=START[j-1],d=addD(parse(S.start),j-1);
+  const tag=j===t?"Сегодня":j<t?"Прошедший день":"Впереди";
+  const full=r===pg.length;
+  $("#view").innerHTML=`<div class="card">
+    <div class="dayhead">
+      <button class="arrow" id="prev" aria-label="Предыдущий день" ${j<=1?"disabled":""}>‹</button>
+      <span class="daylbl">День ${j} из 30 · ${fmt(d)}</span>
+      <button class="arrow" id="next" aria-label="Следующий день" ${j>=30?"disabled":""}>›</button>
+    </div>
+    <span class="pill ${full?"ok":""}">${full?"Джуз прочитан ✓":tag}</span>
+    <div class="juz"><h2>Джуз ${j}</h2><span class="ar">الجزء ${AR(j)}</span></div>
+    <div class="meta">Страницы <b>${pg[0]}–${pg[pg.length-1]}</b> · начало: сура&nbsp;${sn.replace(/-/g,"‑")}, аят&nbsp;${sa}</div>
+    <div class="bar"><i style="width:${r/pg.length*100}%"></i></div>
+    <div class="count">Прочитано: <b>${r}</b> из ${pg.length} ${pg.length%10===1&&pg.length%100!==11?"страницы":"страниц"}</div>
+    <div class="slots">${sl.map((ps,k)=>{const f=ps.every(isRead);return`<div class="slot ${f?"full":""}">
+      <button class="sname" data-s="${k}"><b>После ${PR[k]}</b><span>стр. ${ps[0]}–${ps[ps.length-1]} · ${ps.length} стр.</span></button>
+      <button class="mark" data-s="${k}" aria-label="Отметить всё после ${PR[k]}">✓</button>
+      <div class="pages">${ps.map(p=>`<button class="pg ${isRead(p)?"on":""}" data-p="${p}" aria-pressed="${isRead(p)}">${p}</button>`).join("")}</div>
+    </div>`}).join("")}</div>
+  </div>
+  <p class="hint">Нажмите на номер страницы, когда прочитаете её</p>`;
+  $("#prev").onclick=()=>{day--;vToday()};$("#next").onclick=()=>{day++;vToday()};
+  document.querySelectorAll(".pg").forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(S.read[p])delete S.read[p];else S.read[p]=1;after()});
+  document.querySelectorAll(".mark,.sname").forEach(b=>b.onclick=()=>{const ps=sl[+b.dataset.s],all=ps.every(isRead);ps.forEach(p=>{if(all)delete S.read[p];else S.read[p]=1});after()});
+}
+function after(){save();if(totalRead()>=604){go("done");return}vToday()}
+/* ---- Мой путь ---- */
+function star(state){
+  const pts=[];for(let i=0;i<16;i++){const a=Math.PI/8*i-Math.PI/2,r=i%2?17:24;pts.push((26+r*Math.cos(a)).toFixed(1)+","+(26+r*Math.sin(a)).toFixed(1))}
+  const P=pts.join(" ");
+  const fill=state==="done"?"var(--done)":state==="part"?"var(--gold-soft)":"none";
+  const stroke=state==="done"?"var(--done)":state==="today"||state==="part"?"var(--gold)":"var(--line)";
+  return`<svg viewBox="0 0 52 52" aria-hidden="true"><polygon points="${P}" fill="${fill}" stroke="${stroke}" stroke-width="${state==="today"?2.2:1.4}" stroke-linejoin="round"/></svg>`;
+}
+function vPath(){
+  const t=todayIdx(),tr=totalRead(),jd=Array.from({length:30},(_,i)=>juzRead(i+1)===juzPages(i+1).length).filter(Boolean).length;
+  const upto=Math.min(Math.max(t,0),30),expected=upto>0?JS[upto]-1:0,behind=expected-tr;
+  let streak=0;for(let k=Math.min(t,30);k>=1;k--){const ok=juzRead(k)===juzPages(k).length;if(ok)streak++;else if(k===Math.min(t,30))continue;else break}
+  const per=[0,0,0,0,0];for(let j=1;j<=30;j++)slots(j).forEach((ps,k)=>ps.forEach(p=>{if(isRead(p))per[k]++}));
+  const status=t<1?`Хатм начнётся ${fmt(parse(S.start))}`:behind>0?`Чтобы догнать план, осталось ${behind} стр.`:"Вы идёте по плану, машаАллах";
+  $("#view").innerHTML=`
+  <div class="stats">
+    <div class="stat"><b>${jd}<small style="font-size:16px;color:var(--muted)">/30</small></b><span>джузов</span></div>
+    <div class="stat"><b>${tr}</b><span>страниц из 604</span></div>
+    <div class="stat"><b>${streak}</b><span>дней подряд</span></div>
+  </div>
+  <div class="card">
+    <div class="bar"><i style="width:${tr/604*100}%"></i></div>
+    <div class="status ${behind>0&&t>=1?"behind":""}">${status}</div>
+    <h3>Путь из 30 звёзд</h3>
+    <div class="path">${Array.from({length:30},(_,i)=>{const j=i+1,r=juzRead(j),n=juzPages(j).length;
+      const st=r===n?"done":r>0?"part":j===t?"today":"none";
+      return`<button class="st ${j===t?"today":""}" data-j="${j}" aria-label="Джуз ${j}: ${r} из ${n} страниц">${star(st)}<span class="n">${j}</span></button>`}).join("")}</div>
+    <div class="legend"><span><i style="background:var(--done)"></i>прочитан</span><span><i style="background:var(--gold-soft);border:1px solid var(--gold)"></i>начат</span><span><i style="border:1.5px solid var(--gold)"></i>сегодня</span></div>
+  </div>
+  <div class="card">
+    <h3>Страниц после каждого намаза</h3>
+    <div class="prayers">${per.map((v,k)=>`<div><b>${v}</b><span>${PRN[k]}</span></div>`).join("")}</div>
+  </div>
+  ${S.khatms?`<p class="hint">Завершённых хатмов: ${S.khatms}</p>`:""}`;
+  document.querySelectorAll(".st").forEach(b=>b.onclick=()=>{day=+b.dataset.j;go("today")});
+}
+/* ---- Хатм завершён ---- */
+function vDone(){
+  $("#view").innerHTML=`<div class="card done-card">
+    <span class="eyebrow">604 страницы · 30 джузов</span>
+    <h2>Хатм завершён</h2>
+    <div class="ayah">إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ</div>
+    <div class="tr">«Воистину, этот Коран указывает на то, что вернее»</div>
+    <div class="src">сура Аль-Исра, 17:9</div>
+    <p style="margin:0">Пусть Всевышний примет ваше чтение, сделает Коран весной вашего сердца и заступником в&nbsp;Судный&nbsp;день.</p>
+    <button class="btn" id="again">Начать новый хатм</button>
+    <button class="btn ghost" id="look">Посмотреть мой путь</button>
+  </div>`;
+  $("#again").onclick=()=>{S={start:iso(new Date()),read:{},khatms:(S.khatms||0)+1};save();day=null;go("today")};
+  $("#look").onclick=()=>go("path");
+}
+/* ---- Настройки ---- */
+function vSet(){
+  $("#view").innerHTML=`<div class="card">
+    <label class="f" for="newStart">Дата начала хатма<input type="date" id="newStart" value="${S.start}"></label>
+    <button class="btn ghost" id="saveStart">Сохранить дату</button>
+    <p class="hint" style="margin:0;text-align:start">Отметки страниц останутся на месте — поменяется только расписание по дням.</p>
+  </div>
+  ${standalone()?"":`<div class="install"><b>Поставьте трекер на экран телефона</b>
+      <p><b>iPhone:</b> в Safari нажмите «Поделиться» → «На экран „Домой“».</p>
+      <p><b>Android:</b> в Chrome нажмите ⋮ → «Добавить на главный экран».</p>
+      <p>Трекер откроется как приложение и будет работать без интернета.</p></div>`}
+  <div class="card">
+    <h3>Начать заново</h3>
+    ${confirmReset?`<div class="confirm">Все отметки этого хатма удалятся. Начать заново?
+      <div class="row"><button class="btn danger" id="yes">Да, удалить</button><button class="btn ghost" id="no">Отмена</button></div></div>`
+      :`<button class="btn danger" id="reset">Сбросить отметки</button>`}
+    <p class="hint" style="margin:0;text-align:start">Отметки хранятся только на этом телефоне, в этом браузере. Если открыть ссылку на другом устройстве, там будет свой трекер.</p>
+  </div>`;
+  $("#saveStart").onclick=()=>{const v=$("#newStart").value;if(v){S.start=v;save();day=null;headerRange();$("#saveStart").textContent="Сохранено ✓"}};
+  if(confirmReset){$("#yes").onclick=()=>{S={start:null,read:{},khatms:S.khatms||0};save();confirmReset=false;go("today")};$("#no").onclick=()=>{confirmReset=false;vSet()}}
+  else $("#reset").onclick=()=>{confirmReset=true;vSet()};
+}
+/* ---- Навигация ---- */
+function go(v){
+  headerRange();
+  if(!S.start){vWelcome();return}
+  $("#nav").hidden=false;
+  if(v==="done"){view="done";document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-selected","false"));vDone();return}
+  view=["today","path","set"].includes(v)?v:"today";
+  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===view));
+  ({today:vToday,path:vPath,set:vSet})[view]();
+  scrollTo({top:0});
+}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{if(b.dataset.v==="today")day=null;confirmReset=false;go(b.dataset.v)});
+go("today");
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+
+</body></html>
