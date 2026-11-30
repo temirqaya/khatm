@@ -139,6 +139,10 @@ footer .nick{font-family:var(--f-disp);font-style:italic;font-size:17px;color:va
 .nay mark{background:var(--gold-soft);color:var(--green);border-radius:4px;padding:0 2px;font-weight:600}
 .nay-ar mark{color:var(--gold);background:none;font-weight:700}
 #nav button[data-v="set"]{flex:0 0 46px;font-size:18px}
+.teaser{flex-direction:row;align-items:center;gap:14px;border:0;cursor:pointer;text-align:start;color:var(--ink);font:inherit;width:100%;padding:14px 16px}
+.tz-ar{font-family:var(--f-ar);font-size:26px;color:var(--green);direction:rtl;flex:none;max-width:42%;line-height:1.4}
+.tz-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.tz-t b{color:var(--green);font-size:15px}.tz-t small{font-size:12.5px;color:var(--muted)}
+.tz-go{font-size:24px;color:var(--gold);flex:none}
 .paces{display:flex;flex-direction:column;gap:8px}
 .pace{display:flex;flex-direction:column;gap:2px;text-align:start;border:1.5px solid var(--line);background:none;border-radius:14px;padding:11px 14px;cursor:pointer;color:var(--ink)}
 .pace b{font-size:15px;font-weight:700;color:var(--green)}
@@ -307,7 +311,7 @@ function vToday(){
   const late=!before&&t>S.days, heavy=!before&&!late&&norm()>baseNorm()+Math.max(2,Math.round(baseNorm()*.3));
   const extDays=Math.ceil((604-tr)/baseNorm()); // сколько дней нужно в обычном темпе
   const newEnd=addD(today(),extDays-1);
-  $("#view").innerHTML=`<div class="card">
+  $("#view").innerHTML=`${nameTeaser()}<div class="card">
     <span class="daylbl">${before?`Хатм начнётся ${fmt(parse(S.start))}`:`Сегодня · ${fmt(today())} · день ${t}`}</span>
     <div class="juz"><h2>${all?"На сегодня всё":"На сегодня"}</h2><span class="ar">الجزء ${AR(j1)}</span></div>
     <div class="meta">Страницы <b>${ps[0]}–${ps[ps.length-1]}</b> · джуз ${j1}${j2!==j1?"–"+j2:""} · начало джуза: сура&nbsp;${START[j1-1][0].replace(/-/g,"‑")}, аят&nbsp;${START[j1-1][1]}</div>
@@ -331,6 +335,7 @@ function vToday(){
   document.querySelectorAll(".pg").forEach(b=>b.onclick=()=>{const p=+b.dataset.p,k=+b.dataset.k;toggle(p,k);sfx(ps,sl,k,!!S.read[p]);after()});
   document.querySelectorAll(".mark,.sname").forEach(b=>b.onclick=()=>{const k=+b.dataset.s,g=sl[k],a=g.every(isRead);g.forEach(p=>{if(a===!!S.read[p])toggle(p,k)});sfx(ps,sl,k,!a);after()});
   if(all)$("#more").onclick=()=>{const add=unread(new Set(ps)).slice(0,4);S.plan.pages=ps.concat(add);save();vToday()};
+  $("#toNames").onclick=()=>{nOpen=null;go("names")};
   if(late||heavy)$("#extend").onclick=()=>{S.days=Math.max(1,todayIdx())-1+extDays;S.plan=null;save();headerRange();vToday()};
 }
 function after(){save();if(totalRead()>=604){go("done");return}view==="juz"?vJuz():vToday()}
@@ -472,6 +477,10 @@ function vNames(){
     if(n<=d){nOpen=n;sPaper(.12);vNames();scrollTo({top:0,behavior:"smooth"})}
     else{nMsg=`Имя ${n} откроется ${fmt(addD(parse(S.n.start),n-1))}.`;vNames()}});
 }
+function nameTeaser(){
+  if(!S.n)return`<button class="card teaser" id="toNames"><span class="tz-ar">٩٩</span><span class="tz-t"><b>99 имён Аллаха</b><small>По одному имени в день — сердце наполняется светом</small></span><span class="tz-go">›</span></button>`;
+  const d=nDay(),x=NAMES[d-1];
+  return`<button class="card teaser" id="toNames"><span class="tz-ar">${x?x.ar:"٩٩"}</span><span class="tz-t"><b>Имя дня${x?": "+x.tr:""}</b><small>${x?x.m+" · ":""}выучено ${nLearned()} из 99</small></span><span class="tz-go">›</span></button>`}
 /* ---- Хатм завершён ---- */
 function vDone(){
   $("#view").innerHTML=`<div class="card done-card">
