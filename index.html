@@ -5,7 +5,7 @@
 <!-- «Хатм за 30 дней» — © 2026 Эльмаза Темиркалиева (Elmaza Temirkalieva), the.fadhakkir. Все права защищены. Бесплатно для личного использования. Копирование, переработка, распространение под своим именем и продажа без письменного разрешения автора запрещены. -->
 <meta name="author" content="Эльмаза Темиркалиева">
 <meta name="copyright" content="© 2026 Эльмаза Темиркалиева. Все права защищены.">
-<meta name="description" content="Бесплатный трекер хатма Корана за 30 дней: джуз в день, страницы после каждого намаза.">
+<meta name="description" content="Бесплатный трекер хатма Корана в своём темпе: 30, 60 или 90 дней, страницы после каждого намаза.">
 <meta name="theme-color" content="#F5F1E7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12241D" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="Хатм">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{margin:0}[hidden]{display:none!important}</style>
-<title>Хатм за 30 дней</title>
+<title>Хатм</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: одна колонка до 520px, как экран телефона; звёздный узор фоном, без рамок */
@@ -53,7 +53,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--green);font-size:18px;cursor:pointer;flex:none}
 .arrow:disabled{opacity:.3;cursor:default}
 .juz{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.juz h2{font-family:var(--f-disp);font-size:40px;font-weight:600;margin:0;line-height:1;color:var(--green)}
+.juz h2{white-space:nowrap;font-family:var(--f-disp);font-size:40px;font-weight:600;margin:0;line-height:1;color:var(--green)}
 .juz .ar{font-family:var(--f-ar);font-size:30px;color:var(--gold);direction:rtl;line-height:1}
 .meta{color:var(--muted);font-size:13.5px}
 .meta b{color:var(--ink);font-weight:600}
@@ -119,14 +119,31 @@ footer .nick{font-family:var(--f-disp);font-style:italic;font-size:17px;color:va
 .install{background:var(--gold-soft);border-radius:14px;padding:12px 14px;font-size:13.5px;text-align:start;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
 .install b{color:var(--green)}
 .install p{margin:0}
+.paces{display:flex;flex-direction:column;gap:8px}
+.pace{display:flex;flex-direction:column;gap:2px;text-align:start;border:1.5px solid var(--line);background:none;border-radius:14px;padding:11px 14px;cursor:pointer;color:var(--ink)}
+.pace b{font-size:15px;font-weight:700;color:var(--green)}
+.pace span{font-size:12.5px;color:var(--muted)}
+.pace.on{border-color:var(--green);background:var(--gold-soft)}
+.well{display:flex;flex-direction:column;gap:6px;background:var(--gold-soft);border-radius:14px;padding:12px 14px}
+.well b{color:var(--green)}.well span{font-size:13.5px;color:var(--muted)}
+.ext{display:flex;flex-direction:column;gap:8px;background:var(--gold-soft);border-radius:14px;padding:12px 14px;font-size:13.5px}
+.ext b{color:var(--green);font-size:14.5px}
+.card.soft{gap:12px}
+.comfort{margin:0;text-align:center;font-family:var(--f-disp);font-style:italic;font-size:17px;line-height:1.35;color:var(--ink)}
+.comfort span{display:block;font-family:var(--f-body);font-style:normal;font-size:11.5px;color:var(--muted);margin-top:4px}
+.sndrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sndrow span{display:flex;flex-direction:column}.sndrow b{color:var(--green)}.sndrow small{font-size:12.5px;color:var(--muted)}
+.switch{flex:none;width:50px;height:30px;border-radius:99px;border:0;background:var(--line);position:relative;cursor:pointer;transition:background .2s}
+.switch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}
+.switch.on{background:var(--green)}.switch.on i{left:23px}
 </style>
 </head><body>
 
 <div class="wrap" lang="ru">
   <header>
     <span class="eyebrow">Трекер чтения Корана</span>
-    <h1>Хатм <i>за 30 дней</i></h1>
-    <span class="sub" id="range">Один джуз в день · немного страниц после каждого намаза</span>
+    <h1>Хатм <i id="h1d">за 30 дней</i></h1>
+    <span class="sub" id="range">Немного страниц после каждого намаза</span>
   </header>
   <nav role="tablist" id="nav">
     <button role="tab" id="t-today" data-v="today">Сегодня</button>
@@ -158,17 +175,77 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${Str
 const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const fmt=d=>`${d.getDate()} ${MON[d.getMonth()]}`;
-const todayIdx=()=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((t-parse(S.start))/864e5)+1};
+const today=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
+const todayIdx=()=>Math.round((today()-parse(S.start))/864e5)+1;
 const isRead=p=>!!S.read[p];
 const juzRead=j=>juzPages(j).filter(isRead).length;
 const totalRead=()=>Object.keys(S.read).length;
-let view="today",day=null,confirmReset=false;
-const $=s=>document.querySelector(s);
-
-function headerRange(){
-  if(!S.start){$("#range").textContent="Один джуз в день · немного страниц после каждого намаза";return}
-  const a=parse(S.start);$("#range").textContent=`${fmt(a)} — ${fmt(addD(a,29))} · по одному джузу в день`;
+const plural=(n,a,b,c)=>{const m=n%100,k=n%10;return m>10&&m<20?c:k===1?a:k>=2&&k<=4?b:c};
+const pagesW=n=>plural(n,"страница","страницы","страниц");
+const daysW=n=>plural(n,"день","дня","дней");
+const juzOf=p=>{for(let j=1;j<=30;j++)if(p<JS[j])return j;return 30};
+/* ---- Темп ---- */
+const PACES=[{d:30,t:"За 30 дней",s:"около 20 страниц в день · по 4 после намаза"},
+             {d:60,t:"За 60 дней",s:"около 10 страниц в день · по 2 после намаза"},
+             {d:90,t:"За 90 дней",s:"около 7 страниц в день · 1–2 после намаза"}];
+if(S.start&&!S.days)S.days=30;            // у тех, кто начал раньше, остаётся 30 дней
+if(S.start&&!S.pace)S.pace=S.days;        // выбранный темп; S.days — срок, его можно продлить
+S.log=S.log||{};S.pr=S.pr||[0,0,0,0,0];
+const baseNorm=()=>Math.ceil(604/(S.pace||S.days));
+const normTxt=()=>Math.round(604/(S.pace||S.days));
+const daysLeft=()=>Math.max(1,S.days-Math.max(todayIdx(),1)+1);
+const norm=()=>Math.max(1,Math.ceil((604-totalRead())/daysLeft()));
+const unread=(skip)=>{const a=[];for(let p=1;p<=604;p++)if(!S.read[p]&&!(skip&&skip.has(p)))a.push(p);return a};
+/* План на сегодня: следующие непрочитанные страницы. Составляется один раз в день и не прыгает, пока человек читает */
+function plan(){
+  const d=iso(today());
+  if(!S.plan||S.plan.d!==d||S.plan.days!==S.days){S.plan={d,days:S.days,pages:unread().slice(0,todayIdx()<1?baseNorm():norm())};save()}
+  return S.plan.pages;
 }
+function split(ps){const n=ps.length,b=Math.floor(n/5),e=n%5,out=[];let k=0;for(let s=0;s<5;s++){const c=b+(s<e?1:0);out.push(ps.slice(k,k+c));k+=c}return out}
+function toggle(p,slot){
+  const d=iso(today());
+  if(S.read[p]){delete S.read[p];S.log[d]=Math.max(0,(S.log[d]||0)-1);if(slot!=null)S.pr[slot]=Math.max(0,S.pr[slot]-1)}
+  else{S.read[p]=1;S.log[d]=(S.log[d]||0)+1;if(slot!=null)S.pr[slot]++}
+}
+/* ---- Звуки: создаются прямо в браузере, без файлов ---- */
+let AC=null;
+const soundOn=()=>S.sound!==false;
+function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}}
+function noise(c,dur){const b=c.createBuffer(1,Math.floor(c.sampleRate*dur),c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=c.createBufferSource();n.buffer=b;return n}
+function sPaper(vol=.22){if(!soundOn())return;const c=ac();if(!c)return;const t=c.currentTime,n=noise(c,.16),f=c.createBiquadFilter(),g=c.createGain();
+  f.type="bandpass";f.frequency.setValueAtTime(3200,t);f.frequency.exponentialRampToValueAtTime(1400,t+.14);f.Q.value=.9;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.15);
+  n.connect(f).connect(g).connect(c.destination);n.start(t);n.stop(t+.16)}
+function sTok(){if(!soundOn())return;const c=ac();if(!c)return;const t=c.currentTime;[[196,.28],[294,.1]].forEach(([fq,v])=>{const o=c.createOscillator(),g=c.createGain();
+  o.type="sine";o.frequency.setValueAtTime(fq*1.25,t);o.frequency.exponentialRampToValueAtTime(fq,t+.05);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+.22);
+  o.connect(g).connect(c.destination);o.start(t);o.stop(t+.24)})}
+function sBreeze(){if(!soundOn())return;const c=ac();if(!c)return;const t=c.currentTime,n=noise(c,1.3),f=c.createBiquadFilter(),g=c.createGain();
+  f.type="bandpass";f.Q.value=1.2;f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(2600,t+.7);f.frequency.exponentialRampToValueAtTime(900,t+1.25);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.45);g.gain.exponentialRampToValueAtTime(.001,t+1.28);
+  n.connect(f).connect(g).connect(c.destination);n.start(t);n.stop(t+1.3);
+  const o=c.createOscillator(),og=c.createGain();o.type="sine";o.frequency.value=147;og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(.12,t+.3);og.gain.exponentialRampToValueAtTime(.001,t+1.2);
+  o.connect(og).connect(c.destination);o.start(t);o.stop(t+1.25)}
+/* звук по итогу нажатия: норма дня прочитана → ветер, часть после намаза закрыта → «ток», страница → шелест */
+function sfx(ps,sl,k,marked){if(!marked){sPaper(.1);return}
+  if(ps&&ps.every(isRead)){sBreeze();return}
+  if(sl&&k!=null&&sl[k].every(isRead)){sTok();return}
+  sPaper()}
+let view="today",juzOpen=null,confirmReset=false,paceSel=30;
+const $=s=>document.querySelector(s);
+function headerRange(){
+  $("#h1d").textContent=S.start?`за ${S.days} ${daysW(S.days)}`:"в своём темпе";
+  if(!S.start){$("#range").textContent="Немного страниц после каждого намаза";return}
+  const a=parse(S.start);$("#range").textContent=`${fmt(a)} — ${fmt(addD(a,S.days-1))} · около ${normTxt()} ${pagesW(normTxt())} в день`;
+}
+const COMFORT=`<p class="comfort">«Самые любимые Аллаху дела — постоянные, даже если они небольшие»<span>хадис, аль-Бухари и Муслим</span></p>`;
+function paceCards(sel){return`<div class="paces">${PACES.map(p=>`<button class="pace ${p.d===sel?"on":""}" data-d="${p.d}" aria-pressed="${p.d===sel}"><b>${p.t}</b><span>${p.s}</span></button>`).join("")}</div>`}
+function bindPaces(cb){document.querySelectorAll(".pace").forEach(b=>b.onclick=()=>cb(+b.dataset.d))}
+const INSTALL=()=>standalone()?"":`<div class="install"><b>Поставьте трекер на экран телефона</b>
+      <p><b>iPhone:</b> в Safari нажмите «Поделиться» → «На экран „Домой“».</p>
+      <p><b>Android:</b> в Chrome нажмите ⋮ → «Добавить на главный экран».</p>
+      <p>Трекер откроется как приложение и будет работать без интернета.</p></div>`;
 /* ---- Приветствие ---- */
 function vWelcome(){
   $("#nav").hidden=true;
@@ -176,85 +253,109 @@ function vWelcome(){
     <div class="ar">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
     <div class="tr">«И читай Коран размеренным чтением»</div><div class="src">сура Аль-Муззаммиль, 73:4</div>
     <ol class="how">
-      <li>Каждый день — один джуз, это около 20&nbsp;страниц.</li>
-      <li>Они разделены на пять частей: по 4 страницы после каждого намаза.</li>
-      <li>Прочитали страницу — нажмите на её номер. Прочитали всё после намаза — нажмите на кружок.</li>
-      <li>Через 30 дней — полный хатм, ин&nbsp;шаа&nbsp;Аллах.</li>
+      <li>Выберите темп, который вам по силам.</li>
+      <li>Каждый день трекер покажет страницы на сегодня, разделённые по пяти намазам.</li>
+      <li>Прочитали страницу — нажмите на её номер. Не успели — ничего страшного: завтра продолжите с&nbsp;того&nbsp;же&nbsp;места.</li>
     </ol>
+    <h3 style="text-align:start">Мой темп</h3>
+    ${paceCards(paceSel)}
     <label class="f" for="startDate">С какого дня начинаем?<input type="date" id="startDate" value="${iso(new Date())}"></label>
     <button class="btn" id="go">Бисмиллях, начать</button>
-    ${standalone()?"":`<div class="install"><b>Поставьте трекер на экран телефона</b>
-      <p><b>iPhone:</b> в Safari нажмите «Поделиться» → «На экран „Домой“».</p>
-      <p><b>Android:</b> в Chrome нажмите ⋮ → «Добавить на главный экран».</p>
-      <p>Трекер откроется как приложение и будет работать без интернета.</p></div>`}
+    ${INSTALL()}
   </div>`;
-  $("#go").onclick=()=>{const v=$("#startDate").value||iso(new Date());S={start:v,read:{},khatms:S.khatms||0};save();day=null;go("today")};
+  bindPaces(d=>{paceSel=d;vWelcome()});
+  $("#go").onclick=()=>{const v=$("#startDate").value||iso(new Date());S={start:v,days:paceSel,pace:paceSel,read:{},log:{},pr:[0,0,0,0,0],khatms:S.khatms||0};save();go("today")};
 }
 /* ---- Сегодня ---- */
 function vToday(){
-  const t=todayIdx();
-  if(day==null)day=Math.min(Math.max(t,1),30);
-  const j=day,pg=juzPages(j),r=juzRead(j),sl=slots(j),[sn,sa]=START[j-1],d=addD(parse(S.start),j-1);
-  const tag=j===t?"Сегодня":j<t?"Прошедший день":"Впереди";
-  const full=r===pg.length;
+  const t=todayIdx(),ps=plan(),r=ps.filter(isRead).length,sl=split(ps),tr=totalRead();
+  const pos=unread()[0]||604,j1=juzOf(ps[0]||pos),j2=juzOf(ps[ps.length-1]||pos);
+  const all=ps.length>0&&r===ps.length;
+  const before=t<1;
+  const late=!before&&t>S.days, heavy=!before&&!late&&norm()>baseNorm()+Math.max(2,Math.round(baseNorm()*.3));
+  const extDays=Math.ceil((604-tr)/baseNorm()); // сколько дней нужно в обычном темпе
+  const newEnd=addD(today(),extDays-1);
   $("#view").innerHTML=`<div class="card">
-    <div class="dayhead">
-      <button class="arrow" id="prev" aria-label="Предыдущий день" ${j<=1?"disabled":""}>‹</button>
-      <span class="daylbl">День ${j} из 30 · ${fmt(d)}</span>
-      <button class="arrow" id="next" aria-label="Следующий день" ${j>=30?"disabled":""}>›</button>
-    </div>
-    <span class="pill ${full?"ok":""}">${full?"Джуз прочитан ✓":tag}</span>
-    <div class="juz"><h2>Джуз ${j}</h2><span class="ar">الجزء ${AR(j)}</span></div>
-    <div class="meta">Страницы <b>${pg[0]}–${pg[pg.length-1]}</b> · начало: сура&nbsp;${sn.replace(/-/g,"‑")}, аят&nbsp;${sa}</div>
-    <div class="bar"><i style="width:${r/pg.length*100}%"></i></div>
-    <div class="count">Прочитано: <b>${r}</b> из ${pg.length} ${pg.length%10===1&&pg.length%100!==11?"страницы":"страниц"}</div>
-    <div class="slots">${sl.map((ps,k)=>{const f=ps.every(isRead);return`<div class="slot ${f?"full":""}">
-      <button class="sname" data-s="${k}"><b>После ${PR[k]}</b><span>стр. ${ps[0]}–${ps[ps.length-1]} · ${ps.length} стр.</span></button>
+    <span class="daylbl">${before?`Хатм начнётся ${fmt(parse(S.start))}`:`Сегодня · ${fmt(today())} · день ${t}`}</span>
+    <div class="juz"><h2>${all?"На сегодня всё":"На сегодня"}</h2><span class="ar">الجزء ${AR(j1)}</span></div>
+    <div class="meta">Страницы <b>${ps[0]}–${ps[ps.length-1]}</b> · джуз ${j1}${j2!==j1?"–"+j2:""} · начало джуза: сура&nbsp;${START[j1-1][0].replace(/-/g,"‑")}, аят&nbsp;${START[j1-1][1]}</div>
+    <div class="bar"><i style="width:${ps.length?r/ps.length*100:0}%"></i></div>
+    <div class="count">Прочитано сегодня: <b>${r}</b> из ${ps.length} ${ps.length%10===1&&ps.length%100!==11?"страницы":"страниц"}</div>
+    ${late||heavy?`<div class="ext"><b>${late?"Срок хатма прошёл — и это не страшно":"Норма на день стала больше обычной"}</b>
+      <span>Можно продлить хатм до ${fmt(newEnd)} — тогда снова будет около ${normTxt()} ${pagesW(normTxt())} в день.</span>
+      <button class="btn" id="extend">Продлить до ${fmt(newEnd)}</button></div>`:""}
+    ${all?`<div class="well"><b>МашаАллах, норма на сегодня прочитана.</b><span>Хотите — прочитайте ещё немного, это приблизит хатм.</span><button class="btn ghost" id="more">Прочитать ещё ${Math.min(4,604-tr)} ${pagesW(Math.min(4,604-tr))}</button></div>`:""}
+    <div class="slots">${sl.map((g,k)=>g.length?`<div class="slot ${g.every(isRead)?"full":""}">
+      <button class="sname" data-s="${k}"><b>После ${PR[k]}</b><span>стр. ${g[0]}${g.length>1?"–"+g[g.length-1]:""} · ${g.length} стр.</span></button>
       <button class="mark" data-s="${k}" aria-label="Отметить всё после ${PR[k]}">✓</button>
-      <div class="pages">${ps.map(p=>`<button class="pg ${isRead(p)?"on":""}" data-p="${p}" aria-pressed="${isRead(p)}">${p}</button>`).join("")}</div>
-    </div>`}).join("")}</div>
+      <div class="pages">${g.map(p=>`<button class="pg ${isRead(p)?"on":""}" data-p="${p}" data-k="${k}" aria-pressed="${isRead(p)}">${p}</button>`).join("")}</div>
+    </div>`:"").join("")}</div>
   </div>
-  <p class="hint">Нажмите на номер страницы, когда прочитаете её</p>`;
-  $("#prev").onclick=()=>{day--;vToday()};$("#next").onclick=()=>{day++;vToday()};
-  document.querySelectorAll(".pg").forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(S.read[p])delete S.read[p];else S.read[p]=1;after()});
-  document.querySelectorAll(".mark,.sname").forEach(b=>b.onclick=()=>{const ps=sl[+b.dataset.s],all=ps.every(isRead);ps.forEach(p=>{if(all)delete S.read[p];else S.read[p]=1});after()});
+  <div class="card soft">
+    <div class="status">Вы на ${pos}-й странице · впереди ${604-tr} ${pagesW(604-tr)}</div>
+    ${COMFORT}
+  </div>
+  <p class="hint">Нажмите на номер страницы, когда прочитаете её. Недочитанное не пропадёт — завтра начнёте с него.</p>`;
+  document.querySelectorAll(".pg").forEach(b=>b.onclick=()=>{const p=+b.dataset.p,k=+b.dataset.k;toggle(p,k);sfx(ps,sl,k,!!S.read[p]);after()});
+  document.querySelectorAll(".mark,.sname").forEach(b=>b.onclick=()=>{const k=+b.dataset.s,g=sl[k],a=g.every(isRead);g.forEach(p=>{if(a===!!S.read[p])toggle(p,k)});sfx(ps,sl,k,!a);after()});
+  if(all)$("#more").onclick=()=>{const add=unread(new Set(ps)).slice(0,4);S.plan.pages=ps.concat(add);save();vToday()};
+  if(late||heavy)$("#extend").onclick=()=>{S.days=Math.max(1,todayIdx())-1+extDays;S.plan=null;save();headerRange();vToday()};
 }
-function after(){save();if(totalRead()>=604){go("done");return}vToday()}
+function after(){save();if(totalRead()>=604){go("done");return}view==="juz"?vJuz():vToday()}
 /* ---- Мой путь ---- */
 function star(state){
   const pts=[];for(let i=0;i<16;i++){const a=Math.PI/8*i-Math.PI/2,r=i%2?17:24;pts.push((26+r*Math.cos(a)).toFixed(1)+","+(26+r*Math.sin(a)).toFixed(1))}
   const P=pts.join(" ");
   const fill=state==="done"?"var(--done)":state==="part"?"var(--gold-soft)":"none";
-  const stroke=state==="done"?"var(--done)":state==="today"||state==="part"?"var(--gold)":"var(--line)";
-  return`<svg viewBox="0 0 52 52" aria-hidden="true"><polygon points="${P}" fill="${fill}" stroke="${stroke}" stroke-width="${state==="today"?2.2:1.4}" stroke-linejoin="round"/></svg>`;
+  const stroke=state==="done"?"var(--done)":state==="now"||state==="part"?"var(--gold)":"var(--line)";
+  return`<svg viewBox="0 0 52 52" aria-hidden="true"><polygon points="${P}" fill="${fill}" stroke="${stroke}" stroke-width="${state==="now"?2.2:1.4}" stroke-linejoin="round"/></svg>`;
 }
+function streakDays(){let n=0,d=today();if(!S.log[iso(d)])d=addD(d,-1);while(S.log[iso(d)]>0){n++;d=addD(d,-1)}return n}
 function vPath(){
-  const t=todayIdx(),tr=totalRead(),jd=Array.from({length:30},(_,i)=>juzRead(i+1)===juzPages(i+1).length).filter(Boolean).length;
-  const upto=Math.min(Math.max(t,0),30),expected=upto>0?JS[upto]-1:0,behind=expected-tr;
-  let streak=0;for(let k=Math.min(t,30);k>=1;k--){const ok=juzRead(k)===juzPages(k).length;if(ok)streak++;else if(k===Math.min(t,30))continue;else break}
-  const per=[0,0,0,0,0];for(let j=1;j<=30;j++)slots(j).forEach((ps,k)=>ps.forEach(p=>{if(isRead(p))per[k]++}));
-  const status=t<1?`Хатм начнётся ${fmt(parse(S.start))}`:behind>0?`Чтобы догнать план, осталось ${behind} стр.`:"Вы идёте по плану, машаАллах";
+  const tr=totalRead(),jd=Array.from({length:30},(_,i)=>juzRead(i+1)===juzPages(i+1).length).filter(Boolean).length;
+  const cur=juzOf(unread()[0]||604);
   $("#view").innerHTML=`
   <div class="stats">
     <div class="stat"><b>${jd}<small style="font-size:16px;color:var(--muted)">/30</small></b><span>джузов</span></div>
     <div class="stat"><b>${tr}</b><span>страниц из 604</span></div>
-    <div class="stat"><b>${streak}</b><span>дней подряд</span></div>
+    <div class="stat"><b>${streakDays()}</b><span>${plural(streakDays(),"день","дня","дней")} с Кораном подряд</span></div>
   </div>
   <div class="card">
     <div class="bar"><i style="width:${tr/604*100}%"></i></div>
-    <div class="status ${behind>0&&t>=1?"behind":""}">${status}</div>
+    <div class="status">Каждая страница — шаг. Звезда загорается, когда джуз прочитан целиком.</div>
     <h3>Путь из 30 звёзд</h3>
     <div class="path">${Array.from({length:30},(_,i)=>{const j=i+1,r=juzRead(j),n=juzPages(j).length;
-      const st=r===n?"done":r>0?"part":j===t?"today":"none";
-      return`<button class="st ${j===t?"today":""}" data-j="${j}" aria-label="Джуз ${j}: ${r} из ${n} страниц">${star(st)}<span class="n">${j}</span></button>`}).join("")}</div>
-    <div class="legend"><span><i style="background:var(--done)"></i>прочитан</span><span><i style="background:var(--gold-soft);border:1px solid var(--gold)"></i>начат</span><span><i style="border:1.5px solid var(--gold)"></i>сегодня</span></div>
+      const st=r===n?"done":j===cur?"now":r>0?"part":"none";
+      return`<button class="st ${j===cur?"today":""}" data-j="${j}" aria-label="Джуз ${j}: ${r} из ${n} страниц">${star(st)}<span class="n">${j}</span></button>`}).join("")}</div>
+    <div class="legend"><span><i style="background:var(--done)"></i>прочитан</span><span><i style="background:var(--gold-soft);border:1px solid var(--gold)"></i>начат</span><span><i style="border:1.5px solid var(--gold)"></i>читаю сейчас</span></div>
+    <p class="hint" style="margin:0">Нажмите на звезду, чтобы открыть джуз и отметить страницы</p>
   </div>
   <div class="card">
     <h3>Страниц после каждого намаза</h3>
-    <div class="prayers">${per.map((v,k)=>`<div><b>${v}</b><span>${PRN[k]}</span></div>`).join("")}</div>
+    <div class="prayers">${S.pr.map((v,k)=>`<div><b>${v}</b><span>${PRN[k]}</span></div>`).join("")}</div>
   </div>
   ${S.khatms?`<p class="hint">Завершённых хатмов: ${S.khatms}</p>`:""}`;
-  document.querySelectorAll(".st").forEach(b=>b.onclick=()=>{day=+b.dataset.j;go("today")});
+  document.querySelectorAll(".st").forEach(b=>b.onclick=()=>{juzOpen=+b.dataset.j;go("juz")});
+}
+/* ---- Один джуз: свободная отметка ---- */
+function vJuz(){
+  const j=juzOpen,pg=juzPages(j),r=juzRead(j),[sn,sa]=START[j-1];
+  $("#view").innerHTML=`<div class="card">
+    <div class="dayhead">
+      <button class="arrow" id="prev" aria-label="Предыдущий джуз" ${j<=1?"disabled":""}>‹</button>
+      <span class="daylbl">Джуз ${j} из 30</span>
+      <button class="arrow" id="next" aria-label="Следующий джуз" ${j>=30?"disabled":""}>›</button>
+    </div>
+    <div class="juz"><h2>Джуз ${j}</h2><span class="ar">الجزء ${AR(j)}</span></div>
+    <div class="meta">Страницы <b>${pg[0]}–${pg[pg.length-1]}</b> · начало: сура&nbsp;${sn.replace(/-/g,"‑")}, аят&nbsp;${sa}</div>
+    <div class="bar"><i style="width:${r/pg.length*100}%"></i></div>
+    <div class="count">Прочитано: <b>${r}</b> из ${pg.length} ${pg.length%10===1&&pg.length%100!==11?"страницы":"страниц"}</div>
+    <div class="pages">${pg.map(p=>`<button class="pg ${isRead(p)?"on":""}" data-p="${p}" aria-pressed="${isRead(p)}">${p}</button>`).join("")}</div>
+    <button class="btn ghost" id="back">← К пути из 30 звёзд</button>
+  </div>
+  <p class="hint">Здесь можно отметить страницы, прочитанные в любой день</p>`;
+  document.querySelectorAll(".pg").forEach(b=>b.onclick=()=>{const p=+b.dataset.p;toggle(p,null);sfx(null,null,null,!!S.read[p]);after()});
+  $("#prev").onclick=()=>{juzOpen--;vJuz()};$("#next").onclick=()=>{juzOpen++;vJuz()};$("#back").onclick=()=>go("path");
 }
 /* ---- Хатм завершён ---- */
 function vDone(){
@@ -268,20 +369,25 @@ function vDone(){
     <button class="btn" id="again">Начать новый хатм</button>
     <button class="btn ghost" id="look">Посмотреть мой путь</button>
   </div>`;
-  $("#again").onclick=()=>{S={start:iso(new Date()),read:{},khatms:(S.khatms||0)+1};save();day=null;go("today")};
+  $("#again").onclick=()=>{S={start:null,days:S.pace||S.days,pace:S.pace||S.days,read:{},log:S.log,pr:[0,0,0,0,0],khatms:(S.khatms||0)+1};paceSel=S.pace;save();go("today")};
   $("#look").onclick=()=>go("path");
 }
 /* ---- Настройки ---- */
 function vSet(){
   $("#view").innerHTML=`<div class="card">
+    <h3>Мой темп</h3>
+    ${paceCards(S.pace||S.days)}
+    <p class="hint" style="margin:0;text-align:start">Темп можно поменять в любой момент — прочитанные страницы останутся на месте.</p>
+  </div>
+  <div class="card">
+    <div class="sndrow"><span><b>Звуки</b><small>шелест страницы, мягкий «ток» после намаза</small></span>
+      <button class="switch ${soundOn()?"on":""}" id="snd" role="switch" aria-checked="${soundOn()}" aria-label="Звуки"><i></i></button></div>
+  </div>
+  <div class="card">
     <label class="f" for="newStart">Дата начала хатма<input type="date" id="newStart" value="${S.start}"></label>
     <button class="btn ghost" id="saveStart">Сохранить дату</button>
-    <p class="hint" style="margin:0;text-align:start">Отметки страниц останутся на месте — поменяется только расписание по дням.</p>
   </div>
-  ${standalone()?"":`<div class="install"><b>Поставьте трекер на экран телефона</b>
-      <p><b>iPhone:</b> в Safari нажмите «Поделиться» → «На экран „Домой“».</p>
-      <p><b>Android:</b> в Chrome нажмите ⋮ → «Добавить на главный экран».</p>
-      <p>Трекер откроется как приложение и будет работать без интернета.</p></div>`}
+  ${INSTALL()}
   <div class="card">
     <h3>Начать заново</h3>
     ${confirmReset?`<div class="confirm">Все отметки этого хатма удалятся. Начать заново?
@@ -289,8 +395,10 @@ function vSet(){
       :`<button class="btn danger" id="reset">Сбросить отметки</button>`}
     <p class="hint" style="margin:0;text-align:start">Отметки хранятся только на этом телефоне, в этом браузере. Если открыть ссылку на другом устройстве, там будет свой трекер.</p>
   </div>`;
-  $("#saveStart").onclick=()=>{const v=$("#newStart").value;if(v){S.start=v;save();day=null;headerRange();$("#saveStart").textContent="Сохранено ✓"}};
-  if(confirmReset){$("#yes").onclick=()=>{S={start:null,read:{},khatms:S.khatms||0};save();confirmReset=false;go("today")};$("#no").onclick=()=>{confirmReset=false;vSet()}}
+  $("#snd").onclick=()=>{S.sound=!soundOn();save();if(soundOn())sTok();vSet()};
+  bindPaces(d=>{S.days=d;S.pace=d;S.plan=null;save();headerRange();vSet()});
+  $("#saveStart").onclick=()=>{const v=$("#newStart").value;if(v){S.start=v;S.plan=null;save();headerRange();$("#saveStart").textContent="Сохранено ✓"}};
+  if(confirmReset){$("#yes").onclick=()=>{paceSel=S.pace||S.days;S={start:null,days:paceSel,pace:paceSel,read:{},log:{},pr:[0,0,0,0,0],khatms:S.khatms||0};save();confirmReset=false;go("today")};$("#no").onclick=()=>{confirmReset=false;vSet()}}
   else $("#reset").onclick=()=>{confirmReset=true;vSet()};
 }
 /* ---- Навигация ---- */
@@ -299,13 +407,13 @@ function go(v){
   if(!S.start){vWelcome();return}
   $("#nav").hidden=false;
   if(v==="done"){view="done";document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-selected","false"));vDone();return}
-  view=["today","path","set"].includes(v)?v:"today";
-  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===view));
-  ({today:vToday,path:vPath,set:vSet})[view]();
+  view=["today","path","set","juz"].includes(v)?v:"today";
+  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===(view==="juz"?"path":view)));
+  ({today:vToday,path:vPath,set:vSet,juz:vJuz})[view]();
   scrollTo({top:0});
 }
-document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{if(b.dataset.v==="today")day=null;confirmReset=false;go(b.dataset.v)});
-go("today");
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{confirmReset=false;go(b.dataset.v)});
+go(S.start&&totalRead()>=604?"done":"today");
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 
